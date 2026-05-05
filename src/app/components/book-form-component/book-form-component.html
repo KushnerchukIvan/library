@@ -1,0 +1,45 @@
+<h5 class="mb-4">{{ data ? 'Edit Book' : 'Add Author' }}</h5>
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="mb-3">
+        <label>Name</label>
+        <input class="form-control" 
+            formControlName="name" 
+            placeholder="Name of book"
+            [class.is-invalid]="form.get('name')?.invalid && form.get('name')?.touched">
+        @if (form.get('name')?.touched && form.get('name')?.hasError('required')) {
+            <div class="invalid-feedback">Book name is required</div>
+        }
+    </div>
+
+    <div class="mb-3">
+        <label>Pages</label>
+        <input class="form-control" 
+            formControlName="pages" 
+            type="number"
+            [class.is-invalid]="form.get('pages')?.invalid && form.get('pages')?.touched">
+        @if (form.get('pages')?.touched && form.get('pages')?.hasError('required')) {
+            <div class="invalid-feedback">Pages count is required</div>
+        }
+        @if (form.get('pages')?.touched && form.get('pages')?.hasError('min')) {
+            <div class="invalid-feedback">Pages must be at least 1</div>
+        }
+    </div>
+
+    <div class="mb-3">
+        <label>Genre</label>
+        <select class="form-select" 
+            formControlName="genreId"
+            [class.is-invalid]="form.get('genreId')?.invalid && form.get('genreId')?.touched">
+            <option value="">Select genre</option>
+            @for (genre of genres(); track genre.id) {
+                <option [value]="genre.id">{{ genre.name }}</option>
+            }
+        </select>
+        @if (form.get('genreId')?.touched && form.get('genreId')?.hasError('required')) {
+            <div class="invalid-feedback">Genre is required</div>
+        }
+    </div>
+
+    <button type="submit" class="btn btn-primary me-2">Save</button>
+    <button type="button" class="btn btn-secondary" (click)="onCancel()">Cancel</button>
+</form>

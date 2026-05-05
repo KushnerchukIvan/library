@@ -1,0 +1,41 @@
+<h5 class="mb-4">{{ data ? 'Edit Author' : 'Add Author' }}</h5>
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="mb-3">
+        <label>First name</label>
+        <input class="form-control" 
+            formControlName="name"
+            [class.is-invalid]="form.get('name')?.invalid && form.get('name')?.touched">
+        @if (form.get('name')?.touched && form.get('name')?.hasError('required')) {
+            <div class="invalid-feedback">First name is required</div>
+        }
+    </div>
+
+    <div class="mb-3">
+        <label>Last name</label>
+        <input class="form-control" 
+            formControlName="secName"
+            [class.is-invalid]="form.get('secName')?.invalid && form.get('secName')?.touched">
+        @if (form.get('secName')?.touched && form.get('secName')?.hasError('required')) {
+            <div class="invalid-feedback">Last name is required</div>
+        }
+    </div>
+
+    <div class="mb-3">
+        <label>Middle name</label>
+        <input class="form-control" formControlName="thirdName">
+    </div>
+
+    <div class="mb-3">
+        <label>Date of birth</label>
+        <input class="form-control" 
+            type="date"
+            formControlName="dateOfBirth"
+            [class.is-invalid]="form.get('dateOfBirth')?.invalid && form.get('dateOfBirth')?.touched">
+        @if (form.get('dateOfBirth')?.touched && form.get('dateOfBirth')?.hasError('required')) {
+            <div class="invalid-feedback">Date of birth is required</div>
+        }
+    </div>
+
+    <button type="submit" class="btn btn-primary me-2">Save</button>
+    <button type="button" class="btn btn-secondary" (click)="onCancel()">Cancel</button>
+</form>

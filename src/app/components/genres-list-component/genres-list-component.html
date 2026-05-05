@@ -1,0 +1,45 @@
+<div class="container mt-4">
+    <h2>Genres</h2>
+
+    <div class="d-flex gap-2 mb-4">
+        <input class="form-control" 
+            [(ngModel)]="newGenreName" 
+            placeholder="Name of genre">
+        <button class="btn btn-primary" (click)="addGenre()">Add genre</button>
+    </div>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (genre of genres(); track genre.id) {
+                <tr>
+                    <td>
+                        @if (editingGenre?.id === genre.id) {
+                            <input class="form-control" [(ngModel)]="editName">
+                        } @else {
+                            {{ genre.name }}
+                        }
+                    </td>
+                    <td>
+                        @if (editingGenre?.id === genre.id) {
+                            <button class="btn btn-sm btn-success me-1" 
+                                (click)="saveEdit()">Save</button>
+                            <button class="btn btn-sm btn-secondary" 
+                                (click)="editingGenre = null">Cancel</button>
+                        } @else {
+                            <button class="btn btn-sm btn-outline-secondary me-1" 
+                                (click)="startEdit(genre)">Edit</button>
+                            <button class="btn btn-sm btn-outline-danger" 
+                                (click)="deleteGenre(genre.id)">Delete</button>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
